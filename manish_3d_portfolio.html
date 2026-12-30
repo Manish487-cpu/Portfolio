@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive 3D web portfolio of Manish Chandra — Aspiring Data Analyst, Data Science & Machine Learning undergraduate specializing in Python, SQL, Power BI, and predictive modeling." />
+  <meta name="theme-color" content="#06090f" />
+  <title>Manish Chandra — 3D Data Analyst Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+/* =========================================================
+   Manish Chandra — 3D Data Analyst Portfolio
+   Obsidian Observatory Spatial Theme
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --bg: #05080f;
+  --bg-elevated: rgba(11, 18, 32, 0.72);
+  --bg-strong: rgba(13, 21, 38, 0.9);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(34, 211, 238, 0.45);
+  --text: #eef3f9;
+  --text-muted: #93a4bc;
+  --text-dim: #64748b;
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --container: min(1180px, calc(100% - 2.5rem));
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  background: var(--cyan);
+  color: #031018;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Full-viewport 3D canvas */
+.scene3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.scene3d:active {
+  cursor: grabbing;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 75% 22%, rgba(34, 211, 238, 0.08), transparent 46%),
+    radial-gradient(circle at 18% 72%, rgba(245, 158, 11, 0.05), transparent 42%),
+    radial-gradient(ellipse at center, transparent 42%, rgba(5, 8, 15, 0.85) 100%);
+}
+
+main, .site-header, .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.accent {
+  color: var(--cyan);
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled {
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(245, 158, 11, 0.14));
+  border: 1px solid var(--border-glow);
+  color: var(--cyan);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.35rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--cyan);
+}
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(11, 18, 32, 0.72);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.motion-toggle:hover {
+  border-color: var(--border-glow);
+  color: var(--text);
+}
+.motion-toggle .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+.motion-toggle[aria-pressed="false"] .dot {
+  background: var(--text-dim);
+  box-shadow: none;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+  color: #03131c;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.24);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(34, 211, 238, 0.36);
+}
+.btn-ghost {
+  background: rgba(11, 18, 32, 0.7);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+.btn-full {
+  width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  padding-top: 112px;
+  padding-bottom: 64px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: #b5eef8;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  margin-bottom: 1.4rem;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.title-gradient {
+  background: linear-gradient(110deg, #eef3f9 12%, #22d3ee 58%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  margin: 1.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--cyan);
+  min-height: 1.8em;
+}
+.mono-prefix {
+  color: var(--amber);
+  margin-right: 0.4rem;
+}
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-desc {
+  margin: 1rem 0 1.8rem;
+  max-width: 58ch;
+  color: var(--text-muted);
+  font-size: 1.04rem;
+}
+.hero-desc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.scene-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.4rem;
+  border-radius: 14px;
+  background: rgba(11, 18, 32, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.switcher-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  padding-inline: 0.5rem 0.25rem;
+}
+.scene-pill {
+  padding: 0.36rem 0.78rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.scene-pill:hover {
+  color: var(--text);
+}
+.scene-pill.is-active {
+  background: var(--cyan-soft);
+  border-color: var(--border-glow);
+  color: var(--cyan);
+}
+
+/* ---------- 3D Glass & Tilt Cards ---------- */
+.glass-panel,
+.hero-hud,
+.project-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+.tilt-card:hover {
+  border-color: var(--border-glow);
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), transparent 55%);
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+.hud-inner, .panel-body, .card-3d-inner {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(20px);
+}
+
+.hero-hud {
+  padding: 1.65rem;
+}
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.hud-title {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.hud-status {
+  color: var(--cyan);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  background: var(--cyan-soft);
+}
+
+.hud-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+.stat-box {
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(5, 10, 20, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.stat-label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hud-meta {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.meta-row span {
+  color: var(--text-dim);
+}
+.meta-row strong {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.hud-hint {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 88px 0;
+}
+
+.section-head {
+  margin-bottom: 2.4rem;
+  max-width: 65ch;
+}
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  margin-bottom: 0.55rem;
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.section-sub {
+  margin: 0.7rem 0 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.5rem;
+}
+.panel-body {
+  padding: 1.6rem;
+}
+.about-grid h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+.about-grid p {
+  margin: 0 0 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+.about-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+}
+.chip {
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  color: #bdf1fa;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+}
+
+.pillar-stack {
+  display: grid;
+  gap: 1rem;
+}
+.pillar .panel-body {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem 1.4rem;
+}
+.pillar-num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.pillar h3 {
+  font-size: 1.04rem;
+  margin-bottom: 0.25rem;
+}
+.pillar p {
+  font-size: 0.88rem;
+}
+
+/* ---------- Skills 3D Sphere ---------- */
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.sphere-stage {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#skill-sphere {
+  width: 100%;
+  height: 360px;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#skill-sphere:active {
+  cursor: grabbing;
+}
+.sphere-overlay-hint {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(5, 10, 20, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+.skill-readout {
+  margin: auto 1rem 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(5, 10, 20, 0.78);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.15rem;
+}
+.readout-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+}
+.skill-readout strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+.skill-readout span:last-child {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(11, 18, 32, 0.72);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--text);
+}
+.filter-btn.is-active {
+  background: var(--cyan-soft);
+  border-color: var(--border-glow);
+  color: var(--cyan);
+}
+
+.skill-groups {
+  display: grid;
+  gap: 1rem;
+}
+.skill-group {
+  padding: 1.25rem 1.35rem;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+.skill-group.is-dimmed {
+  opacity: 0.35;
+}
+.skill-group.is-highlighted {
+  border-color: var(--border-glow);
+}
+.skill-group h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tag-cloud span {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(5, 10, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+/* ---------- Projects ---------- */
+.project-filters {
+  margin-bottom: 1.6rem;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.35rem;
+  perspective: 1200px;
+}
+
+.project-card {
+  padding: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.project-card.is-hidden {
+  display: none;
+}
+.card-3d-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.card-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+.badge-cyan {
+  background: var(--cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  color: var(--cyan);
+}
+.badge-amber {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #fcd34d;
+}
+
+.project-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  line-height: 1.25;
+}
+.project-card p {
+  margin: 0 0 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+.card-tags span {
+  padding: 0.24rem 0.56rem;
+  border-radius: 6px;
+  background: rgba(5, 10, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #cbd5e1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.metric-pill {
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}
+.card-cta {
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ---------- Journey ---------- */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.timeline {
+  display: grid;
+  gap: 1.15rem;
+}
+.timeline-date {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  margin-bottom: 0.45rem;
+}
+.timeline-item h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.timeline-org {
+  margin: 0 0 0.6rem;
+  color: var(--amber);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.timeline-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.cred-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.cred-card .panel-body {
+  padding: 1.25rem;
+}
+.cred-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 0.5rem;
+}
+.cred-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+.cred-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-card {
+  padding: 2.2rem;
+}
+.contact-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2rem;
+  align-items: start;
+}
+.contact-info h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+.contact-info > p {
+  margin: 0 0 1.4rem;
+  color: var(--text-muted);
+}
+
+.contact-details {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+.detail-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.detail-value-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.detail-item a, .detail-item span:last-child {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.detail-item a:hover {
+  color: var(--cyan);
+}
+.copy-btn {
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(5, 10, 20, 0.7);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  border-color: var(--border-glow);
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.social-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(5, 10, 20, 0.65);
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.social-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--cyan);
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.95rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(5, 10, 20, 0.8);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+.form-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.8rem 0 2.6rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.site-footer p {
+  margin: 0;
+}
+.site-footer a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* ---------- Native Dialog Modal ---------- */
+.project-dialog {
+  width: min(680px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  background: #0a1120;
+  color: var(--text);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.25s ease, transform 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+.project-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@starting-style {
+  .project-dialog[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+.project-dialog::backdrop {
+  background: rgba(3, 6, 12, 0.76);
+  backdrop-filter: blur(8px);
+}
+.dialog-inner {
+  padding: 1.45rem 1.65rem;
+}
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.dialog-header h2 {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+.dialog-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+.dialog-close:hover {
+  border-color: var(--border-glow);
+  color: var(--cyan);
+}
+.dialog-summary {
+  margin: 0 0 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.dialog-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+.dialog-meta-box {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(5, 10, 20, 0.75);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.dialog-meta-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.dialog-meta-box strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+.dialog-section {
+  margin-bottom: 1.25rem;
+}
+.dialog-section h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+.dialog-section ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.42rem;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.6rem;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: #0f1b2e;
+  border: 1px solid var(--border-glow);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero,
+  .about-grid,
+  .skills-layout,
+  .journey-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 100px;
+    min-height: auto;
+  }
+  .cred-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: flex;
+  }
+  .nav-menu {
+    position: absolute;
+    top: 72px;
+    left: 1.25rem;
+    right: 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-strong);
+    border: 1px solid var(--border);
+    display: none;
+    gap: 0.9rem;
+  }
+  .nav-menu.is-open {
+    display: flex;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .contact-card {
+    padding: 1.4rem;
+  }
+  .section {
+    padding: 64px 0;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-dot,
+  .cursor {
+    animation: none;
+  }
+  .tilt-card,
+  .project-dialog {
+    transition: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Full-viewport interactive 3D background canvas -->
+  <canvas id="scene3d" class="scene3d" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span class="brand-text">Manish<span class="accent">.</span>data</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills 3D</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" title="Toggle continuous 3D motion">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="motion-label">3D Motion: ON</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to Data Analyst &amp; ML Fresher Roles · Hoshiarpur, Punjab</span>
+        </div>
+
+        <h1 class="hero-title">
+          Manish<br />
+          <span class="title-gradient">Chandra</span>
+        </h1>
+
+        <p class="hero-role" aria-live="polite">
+          <span class="mono-prefix">&gt;_</span>
+          <span id="typed-role">Aspiring Data Analyst</span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+
+        <p class="hero-desc">
+          Computer Science undergraduate turning raw datasets into interactive dashboards, statistical analyses, and deployable machine learning web apps using <strong>Python</strong>, <strong>SQL</strong>, <strong>Power BI</strong>, and <strong>Scikit-learn</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            Explore 3D Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+
+        <div class="scene-switcher" role="group" aria-label="3D Background Scene Mode">
+          <span class="switcher-label">3D View:</span>
+          <button type="button" class="scene-pill is-active" data-scene="sphere" aria-pressed="true">Data Sphere</button>
+          <button type="button" class="scene-pill" data-scene="grid" aria-pressed="false">Neural Grid</button>
+          <button type="button" class="scene-pill" data-scene="bars" aria-pressed="false">3D Telemetry</button>
+        </div>
+      </div>
+
+      <!-- Floating 3D HUD Summary Card -->
+      <aside class="hero-hud tilt-card" data-tilt-max="10" aria-label="Quick profile metrics">
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div class="hud-inner">
+          <div class="hud-header">
+            <span class="hud-title">PROFILE.TELEMETRY</span>
+            <span class="hud-status">LIVE</span>
+          </div>
+
+          <div class="hud-stats">
+            <div class="stat-box">
+              <span class="stat-value" data-count="5">5</span>
+              <span class="stat-label">End-to-End Projects</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" data-count="45" data-suffix="K">45K</span>
+              <span class="stat-label">Loan Records Modeled</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" data-count="12" data-suffix="K">12K</span>
+              <span class="stat-label">Visa Cases Analyzed</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" data-count="2">2</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+          </div>
+
+          <div class="hud-meta">
+            <div class="meta-row">
+              <span>Degree</span>
+              <strong>B.E. CSE (2024–2027)</strong>
+            </div>
+            <div class="meta-row">
+              <span>University</span>
+              <strong>UIET, Panjab Univ.</strong>
+            </div>
+            <div class="meta-row">
+              <span>Highlight</span>
+              <strong>ISRO Hackathon</strong>
+            </div>
+          </div>
+
+          <p class="hud-hint">Drag anywhere on the background to orbit in 3D</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">01 / PROFILE</span>
+        <h2>Data-Driven <span class="accent">Builder</span></h2>
+        <p class="section-sub">Combining analytics precision with practical engineering to make data clear and actionable.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="glass-panel tilt-card" data-tilt-max="6">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="panel-body">
+            <h3>Executive Summary</h3>
+            <p>
+              I'm a Computer Science undergraduate at <strong>PUSSGRC (UIET), Panjab University</strong> (following a Diploma in CSE from <strong>CCET Chandigarh</strong>), focused on <strong>Data Analytics</strong>, <strong>Data Science</strong>, and <strong>Machine Learning</strong>.
+            </p>
+            <p>
+              From cleaning transactional retail data and building <strong>Power BI</strong> dashboards to deploying <strong>Flask</strong> &amp; <strong>FastAPI</strong> prediction apps with explainability and automated PDF reporting, I enjoy taking real-world datasets from raw rows to decision-ready tools.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Analytical Thinking</span>
+              <span class="chip">Problem Solving</span>
+              <span class="chip">Data Storytelling</span>
+              <span class="chip">Team Leadership</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="pillar-stack">
+          <article class="pillar glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="pillar-num">A1</span>
+              <div>
+                <h3>Exploratory Analysis &amp; BI</h3>
+                <p>Data cleaning, transformation, statistical testing (Chi-Square, Mann-Whitney U), Excel reporting, and dynamic Power BI dashboards.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="pillar-num">A2</span>
+              <div>
+                <h3>Predictive ML Pipelines</h3>
+                <p>Feature engineering, encoding, model comparison (Random Forest, Logistic Regression, Decision Trees, CatBoost), calibration, and SHAP explainability.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="pillar-num">A3</span>
+              <div>
+                <h3>End-to-End Web Deployment</h3>
+                <p>Serving models through Flask &amp; FastAPI, SQLite star-schema persistence, interactive Chart.js visuals, and automated ReportLab PDF reports.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Skills Constellation Section -->
+    <section id="skills" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">02 / TECH STACK</span>
+        <h2>Interactive 3D <span class="accent">Skill Sphere</span></h2>
+        <p class="section-sub">Drag or move your pointer to spin the constellation. Filter by domain to highlight matching skills.</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="sphere-stage glass-panel">
+          <canvas id="skill-sphere" aria-label="Interactive 3D sphere of technical skills"></canvas>
+          <div class="sphere-overlay-hint" aria-hidden="true">Drag to rotate · Hover to inspect</div>
+          <div class="skill-readout" id="skill-readout" aria-live="polite">
+            <span class="readout-tag">ALL DOMAINS</span>
+            <strong id="readout-name">Hover or click any skill node</strong>
+            <span id="readout-desc">20 core tools spanning analytics, ML, databases, and web apps</span>
+          </div>
+        </div>
+
+        <div class="skills-panel">
+          <div class="filter-bar" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn is-active" data-skill-filter="all">All</button>
+            <button type="button" class="filter-btn" data-skill-filter="analytics">Analytics &amp; BI</button>
+            <button type="button" class="filter-btn" data-skill-filter="ml">ML &amp; Data</button>
+            <button type="button" class="filter-btn" data-skill-filter="dev">Code &amp; DB</button>
+          </div>
+
+          <div class="skill-groups" id="skill-groups">
+            <div class="skill-group glass-panel" data-group="dev">
+              <h3>Programming &amp; Databases</h3>
+              <div class="tag-cloud">
+                <span>Python</span><span>SQL</span><span>MySQL</span><span>SQLite</span><span>C</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript (Basic)</span>
+              </div>
+            </div>
+
+            <div class="skill-group glass-panel" data-group="ml">
+              <h3>Data Science &amp; Machine Learning</h3>
+              <div class="tag-cloud">
+                <span>Pandas</span><span>NumPy</span><span>Polars</span><span>Scikit-learn</span><span>CatBoost</span><span>SciPy</span><span>SHAP</span><span>TensorFlow (Basic)</span><span>Feature Engineering</span><span>Model Evaluation</span>
+              </div>
+            </div>
+
+            <div class="skill-group glass-panel" data-group="analytics">
+              <h3>Analytics, Visualization &amp; Tools</h3>
+              <div class="tag-cloud">
+                <span>Power BI</span><span>Microsoft Excel</span><span>Matplotlib</span><span>Seaborn</span><span>Chart.js</span><span>EDA</span><span>Statistics</span><span>ReportLab</span><span>Jupyter</span><span>Git / GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">03 / SELECTED WORK</span>
+        <h2>3D Project <span class="accent">Showcase</span></h2>
+        <p class="section-sub">Tilt each card in 3D space and click to inspect the architecture, dataset, and modeling details.</p>
+      </div>
+
+      <div class="filter-bar project-filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn is-active" data-project-filter="all">All Projects (5)</button>
+        <button type="button" class="filter-btn" data-project-filter="ml">ML &amp; Web Apps</button>
+        <button type="button" class="filter-btn" data-project-filter="analytics">Analytics &amp; BI</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card tilt-card" data-category="ml" data-project="loanpredict" data-tilt-max="10" tabindex="0" role="button" aria-label="Open details for LoanPredict AI">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="card-3d-inner">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="card-badge badge-cyan">ML Web App</span>
+            </div>
+            <h3>LoanPredict AI — Loan Approval System</h3>
+            <p>Flask and Scikit-learn web app trained on 45,000 loan records to predict default risk, assign Low/Medium/High risk tiers, explain decisions, and export PDF reports.</p>
+            <div class="card-tags">
+              <span>Python</span><span>Flask</span><span>RandomForest</span><span>SQLite</span><span>ReportLab</span>
+            </div>
+            <div class="card-footer">
+              <span class="metric-pill">45,000 rows · 19 features</span>
+              <span class="card-cta">Inspect 3D Case →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card tilt-card" data-category="ml analytics" data-project="visa-maker" data-tilt-max="10" tabindex="0" role="button" aria-label="Open details for Visa Analysis Maker">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="card-3d-inner">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="card-badge badge-amber">Analytics + ML</span>
+            </div>
+            <h3>Visa Analysis Maker</h3>
+            <p>Decision-support platform with SQLite star-schema ETL, temporal ML validation, Kaplan-Meier survival curves, statistical tests, What-If optimization, and batch CSV scoring.</p>
+            <div class="card-tags">
+              <span>Flask</span><span>SciPy</span><span>Scikit-learn</span><span>SQLite</span><span>ReportLab</span>
+            </div>
+            <div class="card-footer">
+              <span class="metric-pill">12,000 records · 2022–2026</span>
+              <span class="card-cta">Inspect 3D Case →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card tilt-card" data-category="analytics" data-project="blinkit" data-tilt-max="10" tabindex="0" role="button" aria-label="Open details for Blinkit Sales Data Analysis">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="card-3d-inner">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="card-badge badge-cyan">BI Dashboard</span>
+            </div>
+            <h3>Blinkit Sales Data Analysis</h3>
+            <p>End-to-end exploratory data analysis on Blinkit retail sales identifying revenue drivers, category demand patterns, outlet sizes, and location tier performance via Power BI.</p>
+            <div class="card-tags">
+              <span>Pandas</span><span>NumPy</span><span>Seaborn</span><span>Power BI</span><span>Excel</span>
+            </div>
+            <div class="card-footer">
+              <span class="metric-pill">EDA + Interactive BI</span>
+              <span class="card-cta">Inspect 3D Case →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card tilt-card" data-category="ml" data-project="fairmargin" data-tilt-max="10" tabindex="0" role="button" aria-label="Open details for FairMargin Car Price Predictor">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="card-3d-inner">
+            <div class="card-top">
+              <span class="card-index">04</span>
+              <span class="card-badge badge-amber">FastAPI + SHAP</span>
+            </div>
+            <h3>FairMargin — Car Price Predictor</h3>
+            <p>Used-car quantile pricing and profit-optimization studio powered by Polars, CatBoost multi-quantile regression, SHAP waterfall explanations, FastAPI, and Chart.js.</p>
+            <div class="card-tags">
+              <span>Polars</span><span>CatBoost</span><span>SHAP</span><span>FastAPI</span><span>Chart.js</span>
+            </div>
+            <div class="card-footer">
+              <span class="metric-pill">Multi-Quantile · SHAP</span>
+              <span class="card-cta">Inspect 3D Case →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card tilt-card" data-category="ml" data-project="visa-gui" data-tilt-max="10" tabindex="0" role="button" aria-label="Open details for Visa Travel Eligibility Checker">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="card-3d-inner">
+            <div class="card-top">
+              <span class="card-index">05</span>
+              <span class="card-badge badge-cyan">Desktop ML</span>
+            </div>
+            <h3>Visa Travel Eligibility Checker</h3>
+            <p>Machine learning classifier with a real-time Tkinter GUI evaluating Logistic Regression, Decision Trees, and Random Forest using Precision, Recall, and F1-Score.</p>
+            <div class="card-tags">
+              <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Tkinter</span>
+            </div>
+            <div class="card-footer">
+              <span class="metric-pill">3 Models Benchmarked</span>
+              <span class="card-cta">Inspect 3D Case →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Journey / Education / Certifications / NSS -->
+    <section id="journey" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">04 / CREDENTIALS</span>
+        <h2>Education, Certs &amp; <span class="accent">Leadership</span></h2>
+        <p class="section-sub">Academic foundation in computer science backed by recognized certifications and campus leadership.</p>
+      </div>
+
+      <div class="journey-grid">
+        <div class="timeline">
+          <div class="timeline-item glass-panel tilt-card" data-tilt-max="5">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="timeline-date">2024 – 2027</span>
+              <h3>B.E. in Computer Science &amp; Engineering</h3>
+              <p class="timeline-org">PUSSGRC (UIET), Panjab University · Hoshiarpur, Punjab</p>
+              <p class="timeline-note">Coursework: Data Structures, OOP, DBMS, Computer Networks, Machine Learning, Data Science, DAA, Applied Statistics.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item glass-panel tilt-card" data-tilt-max="5">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="timeline-date">2021 – 2024</span>
+              <h3>Diploma in Computer Science &amp; Engineering</h3>
+              <p class="timeline-org">CCET Diploma Wings, Sector 26 · Chandigarh, India</p>
+              <p class="timeline-note">Built core programming, database, and software engineering foundations leading directly into B.E. CSE.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cred-cards">
+          <article class="cred-card glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="cred-tag">CERTIFICATION · 2024</span>
+              <h3>Data Science &amp; Machine Learning</h3>
+              <p>NIELIT Chandigarh — Industry-recognized training covering Python analytics, preprocessing, and predictive modeling.</p>
+            </div>
+          </article>
+
+          <article class="cred-card glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="cred-tag">CERTIFICATION · 2023</span>
+              <h3>Python Programming</h3>
+              <p>Infowiz Chandigarh — Core Python scripting, data structures, and problem-solving foundations.</p>
+            </div>
+          </article>
+
+          <article class="cred-card glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="cred-tag">HACKATHON</span>
+              <h3>ISRO Hackathon Participant</h3>
+              <p>Collaborated in a team environment to formulate technology-oriented solutions for space and data challenges.</p>
+            </div>
+          </article>
+
+          <article class="cred-card glass-panel tilt-card" data-tilt-max="7">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="panel-body">
+              <span class="cred-tag">LEADERSHIP · NSS</span>
+              <h3>NSS Media &amp; Volunteer Coordinator</h3>
+              <p>Designed presentations for awareness drives, captured event photography, and managed student volunteers for community initiatives.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-card glass-panel tilt-card" data-tilt-max="4">
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-kicker">05 / CONNECT</span>
+            <h2>Let's Build With <span class="accent">Data</span></h2>
+            <p>
+              Actively seeking <strong>Data Analyst</strong>, <strong>BI Analyst</strong>, and <strong>ML Intern / Fresher</strong> roles. Reach out directly for interviews, collaborations, or project walkthroughs.
+            </p>
+
+            <div class="contact-details">
+              <div class="detail-item">
+                <span class="detail-label">Email</span>
+                <div class="detail-value-row">
+                  <a href="mailto:Manishchandra324@gmail.com">Manishchandra324@gmail.com</a>
+                  <button type="button" class="copy-btn" id="copy-email" data-copy="Manishchandra324@gmail.com" aria-label="Copy email address">Copy</button>
+                </div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Phone</span>
+                <a href="tel:+918847297507">+91-8847297507</a>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Location</span>
+                <span>Hoshiarpur, Punjab, India</span>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <!-- Replace '#' with your exact LinkedIn and GitHub profile URLs -->
+              <a class="social-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="social-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-field">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" name="name" type="text" placeholder="e.g., Priya Sharma" required autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="sender-email">Your Email</label>
+              <input id="sender-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label for="sender-msg">Message</label>
+              <textarea id="sender-msg" name="message" rows="4" placeholder="Tell me about the role, dataset, or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Draft Email Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <p class="form-note">Opens your email client pre-addressed to Manishchandra324@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year">2026</span> Manish Chandra · Built with pure HTML, CSS &amp; interactive 3D Canvas</p>
+    <a href="#hero">Back to top ↑</a>
+  </footer>
+
+  <!-- Native Accessible Dialog for Project Case Studies -->
+  <dialog id="project-dialog" class="project-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="card-badge badge-cyan" id="dialog-badge">Case Study</span>
+          <h2 id="dialog-title">Project Title</h2>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close project details">✕</button>
+      </div>
+      <p class="dialog-summary" id="dialog-summary"></p>
+
+      <div class="dialog-meta" id="dialog-meta"></div>
+
+      <div class="dialog-section">
+        <h3>Key Highlights</h3>
+        <ul id="dialog-highlights"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h3>Tech Stack</h3>
+        <div class="tag-cloud" id="dialog-tags"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="dialog-done">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* =========================================================
+   Manish Chandra — Interactive 3D Data Analyst Portfolio
+   Pure Zero-Dependency Perspective 3D Engine + UI Logic
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  /* ---------- Motion Preference State ---------- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motionEnabled = !prefersReduced;
+
+  const motionToggle = document.getElementById('motion-toggle');
+  const motionLabel = document.getElementById('motion-label');
+  const syncMotionUI = () => {
+    if (!motionToggle || !motionLabel) return;
+    motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    motionLabel.textContent = motionEnabled ? '3D Motion: ON' : '3D Motion: OFF';
+  };
+  syncMotionUI();
+
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      syncMotionUI();
+      if (!motionEnabled) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.style.transform = '';
+        });
+      }
+    });
+  }
+
+  /* ---------- Header Scroll & Mobile Menu ---------- */
+  const header = document.getElementById('site-header');
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  window.addEventListener('scroll', () => {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- Dynamic Year ---------- */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Typed Role Rotator ---------- */
+  const roleEl = document.getElementById('typed-role');
+  const roles = [
+    'Aspiring Data Analyst',
+    'Machine Learning Builder',
+    'Power BI & SQL Developer',
+    'B.E. CSE · Panjab University'
+  ];
+  let roleIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = false;
+
+  const tickRole = () => {
+    if (!roleEl) return;
+    if (!motionEnabled) {
+      roleEl.textContent = roles[0];
+      setTimeout(tickRole, 600);
+      return;
+    }
+    const current = roles[roleIdx];
+    if (!deleting) {
+      charIdx++;
+      roleEl.textContent = current.slice(0, charIdx);
+      if (charIdx >= current.length) {
+        deleting = true;
+        setTimeout(tickRole, 1750);
+        return;
+      }
+      setTimeout(tickRole, 58);
+    } else {
+      charIdx--;
+      roleEl.textContent = current.slice(0, charIdx);
+      if (charIdx <= 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(tickRole, 260);
+        return;
+      }
+      setTimeout(tickRole, 32);
+    }
+  };
+  setTimeout(tickRole, 1400);
+
+  /* ---------- Animated Stat Counters ---------- */
+  const animateCounters = () => {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (!motionEnabled) {
+        el.textContent = `${target}${suffix}`;
+        return;
+      }
+      const duration = 1100;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  };
+  animateCounters();
+
+  /* ---------- 3D Background Scene Engine ---------- */
+  const canvas = document.getElementById('scene3d');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+
+  let activeScene = 'sphere'; // 'sphere' | 'grid' | 'bars'
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const resizeMain = () => {
+    if (!canvas || !ctx) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resizeMain();
+  window.addEventListener('resize', resizeMain);
+
+  // Build reusable 3D geometries
+  const SPHERE_COUNT = 120;
+  const spherePts = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < SPHERE_COUNT; i++) {
+    const y = 1 - (i / (SPHERE_COUNT - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    spherePts.push({
+      x: Math.cos(theta) * r * 240,
+      y: y * 240,
+      z: Math.sin(theta) * r * 240,
+      phase: i * 0.37,
+      amber: i % 9 === 0
+    });
+  }
+
+  // Ambient starfield / data dust (symmetric around origin)
+  const dust = Array.from({ length: 110 }, (_, i) => ({
+    x: Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1) * 1600 - 800,
+    y: Math.abs((Math.sin(i * 78.233) * 19582.345) % 1) * 1100 - 550,
+    z: ((i * 73) % 1200) - 400,
+    r: (i % 3 === 0) ? 1.9 : 1.2
+  }));
+
+  // 3D Telemetry Bar Monoliths (7x7 matrix)
+  const bars = [];
+  for (let gx = -3; gx <= 3; gx++) {
+    for (let gz = -3; gz <= 3; gz++) {
+      bars.push({
+        gx,
+        gz,
+        seed: (gx * 1.7 + gz * 2.3),
+        amber: (Math.abs(gx) + Math.abs(gz)) % 4 === 0
+      });
+    }
+  }
+
+  // Camera state with orbit drag + mouse parallax + scroll choreography
+  const cam = {
+    rotX: 0.24,
+    rotY: 0,
+    targetRotX: 0.24,
+    targetRotY: 0,
+    mouseX: 0,
+    mouseY: 0,
+    dragX: 0,
+    dragY: 0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    scrollPct: 0
+  };
+
+  window.addEventListener('pointermove', (e) => {
+    cam.mouseX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+    cam.mouseY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+    if (cam.dragging) {
+      const dx = e.clientX - cam.lastX;
+      const dy = e.clientY - cam.lastY;
+      cam.dragY += dx * 0.0055;
+      cam.dragX = Math.max(-1.05, Math.min(1.05, cam.dragX + dy * 0.0045));
+      cam.lastX = e.clientX;
+      cam.lastY = e.clientY;
+    }
+  }, { passive: true });
+
+  // Allow dragging anywhere on empty background to orbit 3D scene
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target;
+    if (
+      t instanceof Element &&
+      t.closest('a, button, input, textarea, select, dialog, .tilt-card, #skill-sphere, .glass-panel, .scene-switcher, header')
+    ) {
+      return;
+    }
+    cam.dragging = true;
+    cam.lastX = e.clientX;
+    cam.lastY = e.clientY;
+  });
+  window.addEventListener('pointerup', () => {
+    cam.dragging = false;
+  });
+
+  window.addEventListener('scroll', () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    cam.scrollPct = window.scrollY / maxScroll;
+  }, { passive: true });
+
+  // Scene switcher buttons
+  document.querySelectorAll('.scene-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeScene = btn.dataset.scene || 'sphere';
+      document.querySelectorAll('.scene-pill').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
+  const project3D = (x, y, z, rx, ry, cx, cy, fov = 680, zOffset = 720) => {
+    // Rotate Y
+    const cosY = Math.cos(ry);
+    const sinY = Math.sin(ry);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+
+    // Rotate X
+    const cosX = Math.cos(rx);
+    const sinX = Math.sin(rx);
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const depth = z2 + zOffset;
+    if (depth < 40) return null;
+    const scale = fov / depth;
+    return {
+      x: cx + x1 * scale,
+      y: cy + y2 * scale,
+      z: z2,
+      scale
+    };
+  };
+
+  let t = 0;
+  const drawBackgroundScene = () => {
+    if (!ctx) return;
+    if (motionEnabled) t += 0.008;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Smooth camera orientation blending
+    const autoY = motionEnabled ? t * 0.42 : 0;
+    cam.targetRotY = autoY + cam.dragY + cam.mouseX * 0.35 + cam.scrollPct * 1.4;
+    cam.targetRotX = 0.22 + cam.dragX - cam.mouseY * 0.2 + cam.scrollPct * 0.38;
+    cam.rotY += (cam.targetRotY - cam.rotY) * 0.05;
+    cam.rotX += (cam.targetRotX - cam.rotX) * 0.05;
+
+    // Shift focal point between headline and HUD card on desktop hero
+    const cx = width > 960 ? width * 0.56 - cam.scrollPct * width * 0.08 : width * 0.5;
+    const cy = height * 0.48;
+
+    // 1. Ambient 3D starfield / data dust
+    dust.forEach((p) => {
+      const zShift = ((p.z + (motionEnabled ? t * 40 : 0)) % 1200 + 1200) % 1200 - 400;
+      const proj = project3D(p.x, p.y, zShift, cam.rotX * 0.3, cam.rotY * 0.25, width * 0.5, height * 0.5, 650, 760);
+      if (!proj) return;
+      const alpha = Math.max(0.05, Math.min(0.42, proj.scale * 0.38));
+      ctx.fillStyle = `rgba(148, 210, 238, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(proj.x, proj.y, p.r * Math.min(1.5, proj.scale), 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (activeScene === 'sphere') {
+      // Orbiting telemetry rings
+      [295, 345].forEach((radius, idx) => {
+        ctx.beginPath();
+        const segs = 72;
+        const tilt = idx === 0 ? 0.42 : -0.58;
+        let started = false;
+        for (let i = 0; i <= segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          const rx = Math.cos(ang) * radius;
+          const rz = Math.sin(ang) * radius;
+          const ry = Math.sin(ang * (idx === 0 ? 1 : 2)) * radius * tilt * 0.45;
+          const pr = project3D(rx, ry, rz, cam.rotX, cam.rotY + (idx === 0 ? 0 : t * 0.5), cx, cy, 700, 740);
+          if (!pr) continue;
+          if (!started) { ctx.moveTo(pr.x, pr.y); started = true; }
+          else ctx.lineTo(pr.x, pr.y);
+        }
+        ctx.strokeStyle = idx === 0 ? 'rgba(34, 211, 238, 0.24)' : 'rgba(245, 158, 11, 0.20)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      // Project sphere nodes
+      const projected = [];
+      for (let i = 0; i < spherePts.length; i++) {
+        const p = spherePts[i];
+        const pulse = motionEnabled ? 1 + Math.sin(t * 2.4 + p.phase) * 0.055 : 1;
+        const pr = project3D(p.x * pulse, p.y * pulse, p.z * pulse, cam.rotX, cam.rotY, cx, cy, 700, 740);
+        if (pr) projected.push({ ...pr, amber: p.amber, idx: i });
+      }
+
+      // Connect nearby neighbors
+      for (let i = 0; i < projected.length; i++) {
+        const a = projected[i];
+        for (let j = i + 1; j < projected.length; j++) {
+          const b = projected[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 4900) {
+            const alpha = (1 - distSq / 4900) * 0.26 * Math.min(1, (a.scale + b.scale) * 0.45);
+            ctx.strokeStyle = (a.amber || b.amber)
+              ? `rgba(245, 158, 11, ${alpha * 0.85})`
+              : `rgba(34, 211, 238, ${alpha})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Depth-sorted nodes
+      projected.sort((a, b) => b.z - a.z);
+      for (const n of projected) {
+        const radius = Math.max(1.2, n.scale * (n.amber ? 3.5 : 2.3));
+        const alpha = Math.max(0.18, Math.min(0.95, n.scale * 0.88));
+        ctx.fillStyle = n.amber
+          ? `rgba(245, 158, 11, ${alpha})`
+          : `rgba(34, 211, 238, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (activeScene === 'grid') {
+      // 3D undulating neural wave surface
+      const cols = 20;
+      const rows = 14;
+      const step = 48;
+      const grid = [];
+
+      for (let r = 0; r < rows; r++) {
+        const rowArr = [];
+        for (let c = 0; c < cols; c++) {
+          const wx = (c - cols / 2) * step;
+          const wz = (r - rows / 2) * step;
+          const wy = 110 + Math.sin(c * 0.5 + t * 2.2) * 34 + Math.cos(r * 0.55 + t * 1.8) * 30;
+          const pr = project3D(wx, wy, wz, cam.rotX + 0.32, cam.rotY * 0.45, width * 0.5, height * 0.54, 720, 740);
+          rowArr.push(pr);
+        }
+        grid.push(rowArr);
+      }
+
+      ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const p = grid[r][c];
+          if (!p) continue;
+          const right = c + 1 < cols ? grid[r][c + 1] : null;
+          const down = r + 1 < rows ? grid[r + 1][c] : null;
+          const alpha = Math.max(0.08, Math.min(0.45, p.scale * 0.35));
+          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+          if (right) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(right.x, right.y);
+            ctx.stroke();
+          }
+          if (down) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(down.x, down.y);
+            ctx.stroke();
+          }
+          if ((r + c) % 4 === 0) {
+            ctx.fillStyle = (r % 3 === 0) ? `rgba(245, 158, 11, ${alpha * 1.5})` : `rgba(34, 211, 238, ${alpha * 1.6})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, Math.max(1.2, p.scale * 2.2), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    } else {
+      // 3D animated telemetry bar matrix
+      const sorted = bars.map((b) => {
+        const bx = b.gx * 58;
+        const bz = b.gz * 58;
+        const h = 40 + (Math.sin(b.seed + t * 2.1) * 0.5 + 0.5) * 185;
+        const base = project3D(bx, 130, bz, cam.rotX + 0.25, cam.rotY * 0.7, cx, cy, 740, 760);
+        const top = project3D(bx, 130 - h, bz, cam.rotX + 0.25, cam.rotY * 0.7, cx, cy, 740, 760);
+        return { base, top, amber: b.amber, z: base ? base.z : 9999 };
+      }).filter((b) => b.base && b.top).sort((a, b) => b.z - a.z);
+
+      for (const b of sorted) {
+        const w = Math.max(4, b.base.scale * 13);
+        const alpha = Math.max(0.18, Math.min(0.82, b.base.scale * 0.65));
+        const grad = ctx.createLinearGradient(b.top.x, b.top.y, b.base.x, b.base.y);
+        if (b.amber) {
+          grad.addColorStop(0, `rgba(245, 158, 11, ${alpha})`);
+          grad.addColorStop(1, `rgba(245, 158, 11, 0.06)`);
+        } else {
+          grad.addColorStop(0, `rgba(34, 211, 238, ${alpha})`);
+          grad.addColorStop(1, `rgba(34, 211, 238, 0.06)`);
+        }
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = w;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(b.base.x, b.base.y);
+        ctx.lineTo(b.top.x, b.top.y);
+        ctx.stroke();
+
+        // Glowing cap
+        ctx.fillStyle = b.amber ? `rgba(253, 224, 71, ${alpha})` : `rgba(186, 244, 255, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(b.top.x, b.top.y, w * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    requestAnimationFrame(drawBackgroundScene);
+  };
+  drawBackgroundScene();
+
+  /* ---------- Interactive 3D Skill Constellation ---------- */
+  const skillCanvas = document.getElementById('skill-sphere');
+  const sCtx = skillCanvas ? skillCanvas.getContext('2d') : null;
+  const readoutTag = document.querySelector('.readout-tag');
+  const readoutName = document.getElementById('readout-name');
+  const readoutDesc = document.getElementById('readout-desc');
+
+  const skills = [
+    { name: 'Python', cat: 'dev', desc: 'Core language for analytics, automation, ML & web apps' },
+    { name: 'SQL', cat: 'dev', desc: 'Querying, joins, CTEs, and relational analytics' },
+    { name: 'MySQL', cat: 'dev', desc: 'Relational database design & management' },
+    { name: 'SQLite', cat: 'dev', desc: 'Star-schema warehouses & app persistence' },
+    { name: 'C / C++', cat: 'dev', desc: 'Data structures, algorithms, and systems basics' },
+    { name: 'Flask', cat: 'dev', desc: 'Web apps serving LoanPredict AI & Visa Analysis Maker' },
+    { name: 'FastAPI', cat: 'dev', desc: 'High-speed ML inference API for FairMargin' },
+    { name: 'Pandas', cat: 'ml', desc: 'Data cleaning, wrangling, feature engineering & EDA' },
+    { name: 'NumPy', cat: 'ml', desc: 'Numerical computing & vectorized operations' },
+    { name: 'Polars', cat: 'ml', desc: 'Fast columnar data pipelines for FairMargin' },
+    { name: 'Scikit-learn', cat: 'ml', desc: 'Classification, regression, evaluation & calibration' },
+    { name: 'CatBoost', cat: 'ml', desc: 'Multi-quantile gradient boosting for pricing' },
+    { name: 'SciPy', cat: 'ml', desc: 'Chi-Square & Mann-Whitney U hypothesis testing' },
+    { name: 'SHAP', cat: 'ml', desc: 'TreeExplainer feature attribution & transparency' },
+    { name: 'TensorFlow', cat: 'ml', desc: 'Foundational deep learning workflows (Basic)' },
+    { name: 'Power BI', cat: 'analytics', desc: 'Interactive dashboards & retail KPI storytelling' },
+    { name: 'Excel', cat: 'analytics', desc: 'Structured spreadsheets, pivot analysis & reporting' },
+    { name: 'Matplotlib', cat: 'analytics', desc: 'Custom statistical plots & visual exploration' },
+    { name: 'Seaborn', cat: 'analytics', desc: 'Distribution plots, heatmaps & EDA graphics' },
+    { name: 'Statistics', cat: 'analytics', desc: 'Applied stats, survival curves & error slicing' }
+  ];
+
+  const skillNodes = skills.map((s, i) => {
+    const y = 1 - (i / (skills.length - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i * 1.1;
+    return {
+      ...s,
+      x: Math.cos(theta) * r * 126,
+      y: y * 126,
+      z: Math.sin(theta) * r * 126,
+      sx: 0,
+      sy: 0,
+      scale: 1
+    };
+  });
+
+  let skillFilter = 'all';
+  let sRotX = 0.25;
+  let sRotY = 0;
+  let sVelX = 0;
+  let sVelY = 0.004;
+  let sDragging = false;
+  let sLastX = 0;
+  let sLastY = 0;
+  let sPointerX = -999;
+  let sPointerY = -999;
+  let hoveredSkill = null;
+
+  const resizeSkillCanvas = () => {
+    if (!skillCanvas || !sCtx) return;
+    const rect = skillCanvas.getBoundingClientRect();
+    skillCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    skillCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resizeSkillCanvas();
+  window.addEventListener('resize', resizeSkillCanvas);
+
+  if (skillCanvas) {
+    skillCanvas.addEventListener('pointerdown', (e) => {
+      sDragging = true;
+      sLastX = e.clientX;
+      sLastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { sDragging = false; });
+    skillCanvas.addEventListener('pointermove', (e) => {
+      const rect = skillCanvas.getBoundingClientRect();
+      sPointerX = e.clientX - rect.left;
+      sPointerY = e.clientY - rect.top;
+      if (sDragging) {
+        const dx = e.clientX - sLastX;
+        const dy = e.clientY - sLastY;
+        sVelY = dx * 0.007;
+        sVelX = dy * 0.007;
+        sRotY += sVelY;
+        sRotX = Math.max(-1.2, Math.min(1.2, sRotX + sVelX));
+        sLastX = e.clientX;
+        sLastY = e.clientY;
+      }
+    });
+    skillCanvas.addEventListener('pointerleave', () => {
+      sPointerX = -999;
+      sPointerY = -999;
+    });
+    skillCanvas.addEventListener('click', () => {
+      if (hoveredSkill && readoutName && readoutDesc && readoutTag) {
+        readoutTag.textContent = hoveredSkill.cat.toUpperCase();
+        readoutName.textContent = hoveredSkill.name;
+        readoutDesc.textContent = hoveredSkill.desc;
+      }
+    });
+  }
+
+  const drawSkillSphere = () => {
+    if (!skillCanvas || !sCtx) return;
+    const rect = skillCanvas.getBoundingClientRect();
+    const sw = rect.width;
+    const sh = rect.height;
+    if (sw === 0 || sh === 0) {
+      requestAnimationFrame(drawSkillSphere);
+      return;
+    }
+
+    if (!sDragging && motionEnabled) {
+      sRotY += 0.0045 + sVelY * 0.25;
+      sRotX = Math.max(-1.1, Math.min(1.1, sRotX + sVelX * 0.25));
+      sVelX *= 0.94;
+      sVelY *= 0.94;
+    }
+
+    sCtx.clearRect(0, 0, sw, sh);
+    const cx = sw * 0.5;
+    const cy = sh * 0.5;
+    const rad = Math.min(sw, sh) * 0.36;
+
+    // Subtle wireframe rings
+    sCtx.strokeStyle = 'rgba(34, 211, 238, 0.1)';
+    sCtx.lineWidth = 1;
+    sCtx.beginPath();
+    sCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+    sCtx.stroke();
+
+    const projected = skillNodes.map((n) => {
+      const pr = project3D(
+        n.x * (rad / 126),
+        n.y * (rad / 126),
+        n.z * (rad / 126),
+        sRotX,
+        sRotY,
+        cx,
+        cy,
+        420,
+        360
+      );
+      return pr ? { node: n, ...pr } : null;
+    }).filter(Boolean).sort((a, b) => b.z - a.z);
+
+    // Find hovered node (front-most near pointer)
+    let newHover = null;
+    let bestDist = 36;
+    for (let i = projected.length - 1; i >= 0; i--) {
+      const p = projected[i];
+      const d = Math.hypot(sPointerX - p.x, sPointerY - p.y);
+      if (d < bestDist) {
+        bestDist = d;
+        newHover = p.node;
+      }
+    }
+    if (newHover !== hoveredSkill) {
+      hoveredSkill = newHover;
+      if (hoveredSkill && readoutName && readoutDesc && readoutTag) {
+        readoutTag.textContent = hoveredSkill.cat === 'ml' ? 'ML & DATA' : hoveredSkill.cat === 'analytics' ? 'ANALYTICS & BI' : 'CODE & DB';
+        readoutName.textContent = hoveredSkill.name;
+        readoutDesc.textContent = hoveredSkill.desc;
+      }
+    }
+
+    // Draw nodes
+    for (const p of projected) {
+      const matches = skillFilter === 'all' || p.node.cat === skillFilter;
+      const isHover = hoveredSkill === p.node;
+      const depthAlpha = Math.max(0.24, Math.min(1, (p.scale - 0.5) * 1.1));
+      const alpha = matches ? depthAlpha : depthAlpha * 0.2;
+      const fontSize = Math.round(10 + p.scale * 5 + (isHover ? 3 : 0));
+
+      sCtx.font = `${isHover ? 700 : 500} ${fontSize}px "JetBrains Mono", monospace`;
+      sCtx.textAlign = 'center';
+      sCtx.textBaseline = 'middle';
+
+      const color = isHover
+        ? `rgba(253, 224, 71, 1)`
+        : p.node.cat === 'analytics'
+          ? `rgba(245, 158, 11, ${alpha})`
+          : p.node.cat === 'ml'
+            ? `rgba(34, 211, 238, ${alpha})`
+            : `rgba(226, 232, 240, ${alpha})`;
+
+      if (isHover) {
+        sCtx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, 26, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      sCtx.fillStyle = color;
+      sCtx.fillText(p.node.name, p.x, p.y);
+    }
+
+    requestAnimationFrame(drawSkillSphere);
+  };
+  drawSkillSphere();
+
+  // Skill filter buttons
+  document.querySelectorAll('[data-skill-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      skillFilter = btn.dataset.skillFilter || 'all';
+      document.querySelectorAll('[data-skill-filter]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+      document.querySelectorAll('.skill-group').forEach((grp) => {
+        const match = skillFilter === 'all' || grp.dataset.group === skillFilter;
+        grp.classList.toggle('is-dimmed', !match);
+        grp.classList.toggle('is-highlighted', skillFilter !== 'all' && match);
+      });
+      if (readoutTag && readoutName && readoutDesc) {
+        readoutTag.textContent = skillFilter === 'all' ? 'ALL DOMAINS' : skillFilter.toUpperCase();
+        readoutName.textContent = btn.textContent;
+        readoutDesc.textContent = 'Drag the 3D sphere or hover any highlighted skill node';
+      }
+    });
+  });
+
+  /* ---------- CSS 3D Tilt + Dynamic Specular Glare ---------- */
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    const maxTilt = Number(card.dataset.tiltMax) || 8;
+    card.addEventListener('pointermove', (e) => {
+      if (!motionEnabled || window.matchMedia('(hover: none)').matches) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * maxTilt * 2;
+      const rotX = (0.5 - py) * maxTilt * 2;
+      card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(6px)`;
+      card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ---------- Project Filtering ---------- */
+  document.querySelectorAll('[data-project-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.projectFilter || 'all';
+      document.querySelectorAll('[data-project-filter]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+      document.querySelectorAll('.project-card').forEach((card) => {
+        const cats = (card.dataset.category || '').split(' ');
+        const show = filter === 'all' || cats.includes(filter);
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  /* ---------- Project Case-Study Modal ---------- */
+  const projectData = {
+    loanpredict: {
+      badge: 'ML Web App',
+      title: 'LoanPredict AI — Loan Approval Prediction System',
+      summary: 'An end-to-end Flask and Scikit-learn web application that evaluates applicant credit risk, estimates default probability, provides plain-language explanations, tracks per-user prediction history in SQLite, and generates downloadable PDF reports.',
+      meta: [
+        { label: 'Dataset', value: '45,000 records' },
+        { label: 'Model', value: 'RandomForestClassifier' },
+        { label: 'Features', value: '19 engineered' },
+        { label: 'Storage', value: 'SQLite + ReportLab' }
+      ],
+      highlights: [
+        'Trained RandomForestClassifier on loan_data.csv (14 raw columns) with engineered loan-to-income ratio and one-hot encoding aligned to feature_names.pkl.',
+        'Classifies applicants into Low (<30%), Medium (30–60%), and High (≥60%) default risk tiers with automated approval/rejection decisions.',
+        'Includes Flask-Login authentication with hashed passwords, per-user history table, and an interactive trend analytics dashboard.',
+        'Generates styled, downloadable A4 PDF assessment reports (loan_report.pdf) using ReportLab.'
+      ],
+      tags: ['Python', 'Flask', 'Flask-Login', 'Pandas', 'NumPy', 'Scikit-learn', 'Joblib', 'SQLite', 'ReportLab', 'Gunicorn']
+    },
+    'visa-maker': {
+      badge: 'Analytics + ML',
+      title: 'Visa Analysis Maker',
+      summary: 'An advanced Data Analyst decision-support web application combining a 4-stage SQLite star-schema pipeline, leakage-free temporal ML evaluation, statistical hypothesis testing, Kaplan-Meier survival curves, and batch CSV scoring.',
+      meta: [
+        { label: 'Dataset', value: '12,000 records' },
+        { label: 'Window', value: '2022–2026 Temporal' },
+        { label: 'Stats', value: 'Chi-Square & MWU' },
+        { label: 'Exports', value: 'PDF + Batch CSV' }
+      ],
+      highlights: [
+        'Unified 4-stage pipeline: Ingestion & Audit → SQLite Star-Schema ETL → Temporal ML Training (Train ≤2024, Val 2025, Test 2026) → Survival & Cohort Analytics.',
+        'Evaluates ROC-AUC, PR-AUC, F1, Brier score, and slice-based error analysis alongside Kaplan-Meier curves for right-censored pending cases.',
+        'Interactive Case Maker provides calibrated approval probabilities, What-If counterfactual gains, and peer-cohort benchmarking.',
+        'Batch CSV scorer processes bulk applications with KPI summaries and downloadable scored CSV results.'
+      ],
+      tags: ['Python', 'Flask', 'Scikit-learn', 'SciPy', 'SQLite Star-Schema', 'Kaplan-Meier', 'ReportLab', 'HTML/CSS/JS']
+    },
+    blinkit: {
+      badge: 'BI Dashboard',
+      title: 'Blinkit Sales Data Analysis',
+      summary: 'Exploratory data analysis and Power BI reporting project uncovering key revenue drivers, item demand patterns, and outlet performance across the Blinkit retail dataset.',
+      meta: [
+        { label: 'Focus', value: 'Retail Sales EDA' },
+        { label: 'BI Tool', value: 'Power BI + Excel' },
+        { label: 'Analysis', value: 'Category & Outlet' },
+        { label: 'Visuals', value: 'Dynamic Dashboards' }
+      ],
+      highlights: [
+        'Cleaned and transformed raw transactional data by resolving missing values, duplicate entries, and categorical inconsistencies.',
+        'Analyzed sales distribution across product categories, outlet sizes, location tiers, and item visibility metrics.',
+        'Built clear visual explorations in Python (Matplotlib & Seaborn) paired with interactive Power BI dashboards for stakeholder insights.'
+      ],
+      tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Power BI', 'Microsoft Excel', 'EDA']
+    },
+    fairmargin: {
+      badge: 'FastAPI + SHAP',
+      title: 'FairMargin — Car Price Analysis & Predictor',
+      summary: 'Full-stack used-car pricing and profit-optimization studio combining Polars, CatBoost multi-quantile regression, and SHAP explanations behind a FastAPI backend and Chart.js frontend.',
+      meta: [
+        { label: 'Pipeline', value: 'Polars + CatBoost' },
+        { label: 'Explainability', value: 'SHAP TreeExplainer' },
+        { label: 'Backend', value: 'FastAPI + Uvicorn' },
+        { label: 'Frontend', value: 'Chart.js Waterfall' }
+      ],
+      highlights: [
+        'Trains a CatBoostRegressor using MultiQuantile (alpha=0.5, 0.75) to estimate fair market price alongside profit margin guidance.',
+        'Computes local SHAP feature attributions visualized as floating waterfall charts and global price driver bar charts.',
+        'Exposes documented REST endpoints (/metadata, /predict, /health) via FastAPI with CORS support.'
+      ],
+      tags: ['Python', 'Polars', 'CatBoost', 'SHAP', 'FastAPI', 'Uvicorn', 'Chart.js', 'HTML/CSS/JS']
+    },
+    'visa-gui': {
+      badge: 'Desktop ML',
+      title: 'Visa Travel Eligibility Checker',
+      summary: 'Desktop machine learning classification application with an intuitive Tkinter GUI to predict applicant visa and travel eligibility from demographic and financial inputs.',
+      meta: [
+        { label: 'Interface', value: 'Tkinter Desktop GUI' },
+        { label: 'Models', value: 'LR, DT, Random Forest' },
+        { label: 'Metrics', value: 'Precision, Recall, F1' },
+        { label: 'Pipeline', value: 'Impute, Encode, Scale' }
+      ],
+      highlights: [
+        'Executed missing value imputation, categorical encoding, and feature scaling for clean model training.',
+        'Evaluated Logistic Regression, Decision Trees, and Random Forest using Precision, Recall, and F1-Score.',
+        'Designed an accessible GUI enabling real-time input entry and instant eligibility prediction display.'
+      ],
+      tags: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning', 'Tkinter']
+    }
+  };
+
+  const dialog = document.getElementById('project-dialog');
+  const dBadge = document.getElementById('dialog-badge');
+  const dTitle = document.getElementById('dialog-title');
+  const dSummary = document.getElementById('dialog-summary');
+  const dMeta = document.getElementById('dialog-meta');
+  const dHighlights = document.getElementById('dialog-highlights');
+  const dTags = document.getElementById('dialog-tags');
+
+  const openProject = (key) => {
+    const data = projectData[key];
+    if (!data || !dialog) return;
+    dBadge.textContent = data.badge;
+    dTitle.textContent = data.title;
+    dSummary.textContent = data.summary;
+
+    dMeta.innerHTML = data.meta.map((m) =>
+      `<div class="dialog-meta-box"><span>${m.label}</span><strong>${m.value}</strong></div>`
+    ).join('');
+
+    dHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
+    dTags.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join('');
+
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  };
+
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('click', () => openProject(card.dataset.project));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProject(card.dataset.project);
+      }
+    });
+  });
+
+  const closeDialog = () => {
+    if (dialog && dialog.open) dialog.close();
+  };
+  document.getElementById('dialog-close')?.addEventListener('click', closeDialog);
+  document.getElementById('dialog-done')?.addEventListener('click', closeDialog);
+
+  // Light-dismiss fallback for browsers without closedby="any"
+  if (dialog) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+  }
+
+  /* ---------- Copy Email Toast ---------- */
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2400);
+  };
+
+  document.getElementById('copy-email')?.addEventListener('click', async (e) => {
+    const value = e.currentTarget.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast('Copied Manishchandra324@gmail.com');
+    } catch {
+      showToast('Email: Manishchandra324@gmail.com');
+    }
+  });
+
+  /* ---------- Contact Form Mailto Builder ---------- */
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Hi Manish,\n\n${message}\n\nFrom: ${name}\nReply-to: ${email}`);
+    window.location.href = `mailto:Manishchandra324@gmail.com?subject=${subject}&body=${body}`;
+    showToast('Opening your email client…');
+  });
+})();
+
+  </script>
+</body>
+</html>
